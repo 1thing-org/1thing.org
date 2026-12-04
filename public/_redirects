@@ -1,0 +1,7 @@
+# Unpublished Framer draft pages -> closest live page (works on Cloudflare Pages and Netlify)
+/old-home                          /                          301
+/about                             /#about-1-thing            301
+/1thingstory                       /                          301
+/getinvolved-victim-found          /our-work_victim_fund      301
+/getinvolved-volunteer             /get-involved              301
+/-our-projects-hate-crime-tracker  /our-work_tracker          301

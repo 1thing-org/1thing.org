@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectHero from '../components/ProjectHero.astro';
+import Band from '../components/Band.astro';
+import Gallery from '../components/Gallery.astro';
+
+import hero from '../assets/images/speedmatch.webp';
+import d1 from '../assets/images/speedmatch-desktop-1.png';
+import d2 from '../assets/images/speedmatch-desktop-2.png';
+import m1 from '../assets/images/speedmatch-mobile-1.png';
+import m2 from '../assets/images/speedmatch-mobile-2.png';
+import m3 from '../assets/images/speedmatch-mobile-3.png';
+import s1 from '../assets/images/speedmatch-social-1.png';
+import s2 from '../assets/images/speedmatch-social-2.png';
+import s3 from '../assets/images/speedmatch-social-3.png';
+import s4 from '../assets/images/speedmatch-social-4.png';
+import s5 from '../assets/images/speedmatch-social-5.png';
+import s6 from '../assets/images/speedmatch-social-6.png';
+---
+<Base
+  title="Speed Match NYC | 1 Thing Against Racism"
+  description="Speed Match NYC helps busy New York voters quickly discover which candidates align with their values in the 2025 New York City Mayoral Election."
+>
+  <ProjectHero
+    image={hero}
+    alt="Speed Match NYC: Makes Civic Participation Accessible"
+    title="Speed Match NYC"
+    titleColor="orange"
+    action={{ label: 'Visit Website', href: 'https://speedmatch.nyc/', color: 'brown', external: true }}
+  />
+  <Band color="yellow" large>
+    <p>Speed Match NYC is a website that helps busy New York voters quickly discover which candidates align with their values in the 2025 New York City Mayoral Election.</p>
+    <p>This project originated from founder Yi’s graduate thesis, which explored voter behavior through the lens of design. Following extensive academic research and user testing, Yi partnered with the 1 Thing team to transform the concept into a real-world product. Together, the team developed the project’s visual identity, user experience, and technical implementation, culminating in its public launch in October 2025.</p>
+    <p>To further amplify civic engagement, particularly in smaller, local elections—the team is currently working on extending the platform into a reusable, open package that local organizations can easily adapt for their own election initiatives.</p>
+  </Band>
+  <div class="bg-cream section">
+    <div class="container">
+      <Gallery title="Desktop" columns={2} images={[
+        { src: d1, alt: 'Speed Match NYC home page on desktop' },
+        { src: d2, alt: 'Speed Match NYC results page on desktop' },
+      ]} />
+      <Gallery title="Mobile" columns={3} images={[
+        { src: m1, alt: 'Speed Match NYC mobile home screen' },
+        { src: m2, alt: 'Speed Match NYC mobile: explore candidates' },
+        { src: m3, alt: 'Speed Match NYC mobile: rank your priorities' },
+      ]} />
+      <Gallery title="Social Media" columns={2} images={[
+        { src: s1, alt: 'Speed Match NYC social media post 1' },
+        { src: s2, alt: 'Speed Match NYC social media post 2' },
+        { src: s3, alt: 'Speed Match NYC social media post 3' },
+        { src: s4, alt: 'Speed Match NYC social media post 4' },
+      ]} />
+      <div class="social-row">
+        <img src={s5.src} width={s5.width} height={s5.height} alt="Speed Match NYC profile logo" loading="lazy" />
+        <img src={s6.src} width={s6.width} height={s6.height} alt="Speed Match NYC banner: take the quiz to discover which candidates align with your views" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .social-row { display: grid; grid-template-columns: 240px 1fr; gap: 24px; margin-top: 24px; align-items: start; }
+  @media (max-width: 720px) { .social-row { grid-template-columns: 1fr 3fr; gap: 10px; } }
+</style>

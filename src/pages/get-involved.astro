@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { openRoles, site } from '../data/site';
+---
+<Base
+  title="Get Involved | 1Thing"
+  description="Join 1Thing’s remote volunteer and internship opportunities. Share your skills and help make a difference."
+  bare
+>
+  <div class="wrap">
+    <a href="/" class="back">← Back to 1Thing</a>
+    <h1 class="display">Get Involved</h1>
+    <p class="intro">Small actions make a difference. Tell us a little about yourself and how you’d like to contribute. All current roles are remote and unpaid.</p>
+
+    <form class="js-form apply" data-form-name="Volunteer application" data-success="Thank you for applying! We’ll be in touch soon." method="POST" action={site.formEndpoint || undefined}>
+      <input type="hidden" name="_subject" value="New volunteer application" />
+
+      <div class="field">
+        <label for="role">Which role are you interested in?</label>
+        <select class="input" id="role" name="role" required>
+          <option value="" selected disabled>Select a role</option>
+          {openRoles.map((r) => <option>{r.title}</option>)}
+          <option>Other</option>
+        </select>
+      </div>
+
+      <fieldset class="field">
+        <legend>Do you understand that this opportunity is currently unpaid?</legend>
+        <label class="radio"><input type="radio" name="unpaid_acknowledgement" value="Yes" required /> Yes, I understand and would still like to proceed</label>
+        <label class="radio"><input type="radio" name="unpaid_acknowledgement" value="No" /> No</label>
+      </fieldset>
+
+      <div class="field">
+        <label for="name">Name</label>
+        <input class="input" id="name" name="name" type="text" required autocomplete="name" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input class="input" id="email" name="email" type="email" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="link">LinkedIn / Portfolio / Resume Link</label>
+        <input class="input" id="link" name="link" type="url" required placeholder="https://" />
+      </div>
+      <div class="field">
+        <label for="hours">How many hours per week can you commit?</label>
+        <input class="input" id="hours" name="hours_per_week" type="text" required placeholder="e.g. 15–20 hours per week" />
+      </div>
+      <div class="field">
+        <label for="duration">How long can you commit?</label>
+        <input class="input" id="duration" name="commitment_duration" type="text" required placeholder="e.g. 3 months / 6 months / ongoing" />
+      </div>
+      <div class="field">
+        <label for="interest">Why are you interested in 1Thing?</label>
+        <textarea class="input" id="interest" name="interest" required></textarea>
+      </div>
+      <div class="field">
+        <label for="background">Tell us briefly about your relevant background or experience.</label>
+        <textarea class="input" id="background" name="background" required></textarea>
+      </div>
+
+      <button class="btn btn-black" type="submit">Submit Application</button>
+      <p class="form-status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</Base>
+
+<style>
+  .wrap { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  .back { font-size: 14px; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  h1 { font-size: clamp(40px, 6vw, 56px); margin: 16px 0 20px; }
+  .intro { margin-bottom: 32px; }
+  .apply { display: flex; flex-direction: column; gap: 24px; }
+  .field label, .field legend { font-size: 16px; font-weight: 500; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  .radio { display: flex; align-items: center; gap: 10px; font-weight: 400 !important; margin-top: 8px; }
+  .radio input { width: 18px; height: 18px; accent-color: var(--black); }
+  select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #000 50%), linear-gradient(135deg, #000 50%, transparent 50%); background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%; background-size: 6px 6px; background-repeat: no-repeat; }
+  .apply .btn { align-self: stretch; padding-block: 16px; }
+</style>

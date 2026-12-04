@@ -1,0 +1,39 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+type Color = 'yellow' | 'orange' | 'periwinkle' | 'brown';
+interface Props {
+  image: ImageMetadata;
+  alt: string;
+  title: string;
+  titleColor: Color;
+  action: { label: string; href?: string; color: Color; external?: boolean };
+  dark?: boolean;
+}
+const { image, alt, title, titleColor, action, dark = false } = Astro.props;
+---
+<section class:list={['project-hero', { dark }]}>
+  <Image src={image} alt={alt} widths={[1280, 2048]} sizes="100vw" loading="eager" class="hero-img" />
+  <div class="title-bar">
+    <h1 class={`display bg-${titleColor}`}>{title}</h1>
+    {action.href ? (
+      <a class={`action bg-${action.color}`} href={action.href} target={action.external ? '_blank' : undefined} rel={action.external ? 'noopener' : undefined}>{action.label}</a>
+    ) : (
+      <span class={`action bg-${action.color}`}>{action.label}</span>
+    )}
+  </div>
+</section>
+
+<style>
+  .hero-img { width: 100%; height: clamp(320px, 47vw, 600px); object-fit: cover; }
+  .dark .hero-img { background: #000; object-fit: contain; padding-top: 60px; }
+  .title-bar { display: grid; grid-template-columns: 7fr 3fr; }
+  h1, .action {
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    min-height: 88px; padding: 16px 24px; font-size: clamp(20px, 2vw, 26px);
+  }
+  .action { font-family: var(--font-body); font-size: 18px; text-decoration: none; }
+  a.action:hover { filter: brightness(1.08); }
+  @media (max-width: 720px) { .title-bar { grid-template-columns: 1fr; } h1, .action { min-height: 64px; } }
+</style>

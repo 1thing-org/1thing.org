@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectHero from '../components/ProjectHero.astro';
+import Band from '../components/Band.astro';
+import hero from '../assets/images/together-hero.jpg';
+
+const features = [
+  { title: ['Community'], color: 'periwinkle', text: 'Find a community of people who share their passion for supporting the AAPI community.' },
+  { title: ['Easy', 'Navigation'], color: 'yellow', text: 'Easily find and join projects that are already underway.' },
+  { title: ['Initiation'], color: 'orange', text: 'Propose their own projects and find volunteers to help them implement them.' },
+  { title: ['Track', 'Progress'], color: 'yellow', text: 'Find a community of people who share their passion for supporting the AAPI community.' },
+  { title: ['Volunteer', 'Connection'], color: 'brown', text: 'Easily find and join projects that are already underway.' },
+  { title: ['Share', 'Experience'], color: 'periwinkle', text: 'Propose their own projects and find volunteers to help them implement them.' },
+];
+---
+<Base title="Project Together | 1 Thing Against Racism">
+  <ProjectHero
+    image={hero}
+    alt="Billboard reading “Community is strength.”"
+    title="Project Together"
+    titleColor="yellow"
+    action={{ label: 'Coming Soon', color: 'brown' }}
+  />
+  <Band color="orange">
+    <p>A mobile app that connects people who want to support the AAPI community.</p>
+  </Band>
+  <Band color="periwinkle" large>
+    <p>We believe that Project Together has the potential to make a real difference in the AAPI community. By connecting people who want to support the AAPI community, we can help to create a more inclusive and supportive society for all.</p>
+  </Band>
+  <div class="bg-cream section">
+    <div class="container">
+      <h2 class="section-title">Core Features</h2>
+      <ul class="features">
+        {features.map((f) => (
+          <li class={`bg-${f.color}`}>
+            <h3 class="display">{f.title.map((w, i) => <>{i > 0 && <br />}{w}</>)}</h3>
+            <p>{f.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .features { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .features li { padding: 24px; min-height: 220px; display: flex; flex-direction: column; gap: 12px; }
+  .features h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.1; }
+  .features p { font-size: 14px; }
+  @media (max-width: 900px) { .features { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .features { grid-template-columns: 1fr; } .features li { min-height: 0; } }
+</style>

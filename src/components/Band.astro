@@ -1,0 +1,15 @@
+---
+// A full-width colored text band, used on the project pages.
+interface Props { color: 'yellow' | 'orange' | 'periwinkle' | 'brown' | 'cream'; large?: boolean }
+const { color, large = false } = Astro.props;
+---
+<div class:list={['band', `bg-${color}`, { large }]}>
+  <div class="container"><slot /></div>
+</div>
+
+<style>
+  .band { padding: 32px 0; }
+  .band.large { padding: 48px 0; }
+  .band :global(p + p) { margin-top: 16px; }
+  .band :global(p) { max-width: 960px; }
+</style>

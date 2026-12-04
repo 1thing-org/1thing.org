@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectHero from '../components/ProjectHero.astro';
+import Band from '../components/Band.astro';
+import { impact, site } from '../data/site';
+import hero from '../assets/images/victim-fund.webp';
+---
+<Base title="Victim Support Fund | 1 Thing Against Racism">
+  <ProjectHero
+    image={hero}
+    alt="Protesters holding “Stop Asian Hate” signs at a rally"
+    title="Victim Support Fund"
+    titleColor="periwinkle"
+    action={{ label: 'Donate Now', href: site.donateUrl, color: 'brown', external: true }}
+  />
+  <Band color="orange">
+    <p>We ensure that victims receive support and resources to address their needs and challenges.</p>
+  </Band>
+  <Band color="yellow" large>
+    <p>1thing.org receives donations from individuals and corporations such as Google. We distribute these funds to victims of anti-Asian hate crimes in a transparent and accountable manner, providing regular updates to donors and the public on the progress of our fundraising campaigns and the use of funds. Through careful planning and execution, we ensure that resources are used effectively and efficiently, and that victims receive the support they need to overcome their challenges.</p>
+  </Band>
+  <div class="bg-cream section">
+    <div class="container">
+      <h2 class="section-title">Our Impacts</h2>
+      <div class="impact bg-periwinkle">
+        <p class="display big">{impact.fundsDistributed}</p>
+        <p>Being effectively distributed.</p>
+      </div>
+      <div class="impact bg-yellow">
+        <p class="display big">{impact.victimsHelpedFundPage}</p>
+        <p>Received help from 1thing.</p>
+      </div>
+      <p class="note">We disburse the funds to victims of anti-Asian hate crimes in a transparent and accountable manner, and provide regular updates to donors and the public on the progress of the fundraising campaign and how the funds are being used. With careful planning and execution, we ensure that the funds are used effectively and efficiently. We ensure that victims receive support and resources to address their needs and challenges.</p>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .impact { text-align: center; padding: 32px 24px 28px; margin-bottom: 16px; font-size: 14px; }
+  .big { font-weight: 300; font-size: clamp(64px, 12vw, 160px); line-height: 1.1; }
+  .note { margin-top: 24px; max-width: 960px; }
+</style>
