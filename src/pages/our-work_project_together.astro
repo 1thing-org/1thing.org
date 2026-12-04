@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import ProjectHero from '../components/ProjectHero.astro';
 import Band from '../components/Band.astro';
+import AppLinks from '../components/AppLinks.astro';
+import { apps } from '../data/site';
 import hero from '../assets/images/together-hero.jpg';
 
 const features = [
@@ -19,7 +21,7 @@ const features = [
     alt="Billboard reading “Community is strength.”"
     title="Project Together"
     titleColor="yellow"
-    action={{ label: 'Coming Soon', color: 'brown' }}
+    action={{ label: 'Get the App', href: '#get-the-app', color: 'brown' }}
   />
   <Band color="orange">
     <p>A mobile app that connects people who want to support the AAPI community.</p>
@@ -29,6 +31,12 @@ const features = [
   </Band>
   <div class="bg-cream section">
     <div class="container">
+      <AppLinks
+        appName="Together"
+        appStore={apps.together.appStore}
+        googlePlay={apps.together.googlePlay}
+        note={apps.together.appStore ? undefined : 'Coming soon to the App Store.'}
+      />
       <h2 class="section-title">Core Features</h2>
       <ul class="features">
         {features.map((f) => (

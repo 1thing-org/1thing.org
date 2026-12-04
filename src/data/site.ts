@@ -44,3 +44,17 @@ export const openRoles = [
   { title: 'Event Organizer', description: 'Plan and execute impactful events that bring people together.' },
   { title: 'Content Writer', description: 'Share our stories and inspire action through powerful words.' },
 ];
+
+// Mobile app store links. Leave a link empty ('') to hide that button.
+export const apps = {
+  tracker: {
+    appStore: 'https://apps.apple.com/us/app/anti-asian-hate-crime-tracker/id6504161404',
+    googlePlay: 'https://play.google.com/store/apps/details?id=org.onething.hatecrimetracker',
+  },
+  together: {
+    // iOS app (Apple ID 6605920560) isn't public on the App Store yet; add
+    // 'https://apps.apple.com/app/id6605920560' here once it is released.
+    appStore: '',
+    googlePlay: 'https://play.google.com/store/apps/details?id=org.onething.together',
+  },
+};

@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import ProjectHero from '../components/ProjectHero.astro';
 import Band from '../components/Band.astro';
 import Gallery from '../components/Gallery.astro';
+import AppLinks from '../components/AppLinks.astro';
+import { apps } from '../data/site';
 
 import hero from '../assets/images/tracker-hero.png';
 import d1 from '../assets/images/tracker-desktop-1.png';
@@ -28,10 +30,11 @@ import m3 from '../assets/images/tracker-mobile-3.png';
   </Band>
   <Band color="orange" large>
     <p>Despite reduced media coverage, anti-Asian hate crimes continue to occur daily across North America. These incidents often involve violence and robberies targeting Asian elders and businesses, but they may not always be categorized as hate crimes. It's important to recognize that these incidents are likely motivated by anti-Asian bias, even if they don't meet specific legal definitions. To raise awareness of this ongoing problem, 1 Thing Org created the Anti-Asian Hate Crime Tracker. This first-of-its-kind website gathers anti-Asian crime incidents reported by credible news sources, providing insights into their trends and geographic distribution.</p>
-    <p>For even greater accessibility, the Hate Crime Tracker mobile app is now available. Download it on the <a href="https://apps.apple.com/us/app/anti-asian-hate-crime-tracker/id6504161404" target="_blank" rel="noopener"><strong>Apple App Store</strong></a> or the <a href="https://play.google.com/store/apps/details?id=org.onething.hatecrimetracker" target="_blank" rel="noopener"><strong>Google Play Store</strong></a>.</p>
+    <p>For even greater accessibility, the Hate Crime Tracker mobile app is now available. Download it on the <a href={apps.tracker.appStore} target="_blank" rel="noopener"><strong>Apple App Store</strong></a> or the <a href={apps.tracker.googlePlay} target="_blank" rel="noopener"><strong>Google Play Store</strong></a>.</p>
   </Band>
   <div class="bg-cream section">
     <div class="container">
+      <AppLinks appName="Hate Crime Tracker" appStore={apps.tracker.appStore} googlePlay={apps.tracker.googlePlay} />
       <Gallery title="Desktop" dark crop="1120 / 600" images={[
         { src: d1, alt: 'Tracker website on desktop: incident trend chart and list of news reports' },
         { src: d2, alt: 'Tracker website on desktop: map view with an incident detail' },
