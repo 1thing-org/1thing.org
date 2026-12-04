@@ -1,0 +1,359 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import OpenRoles from '../components/OpenRoles.astro';
+import { impact, site } from '../data/site';
+
+import heroBg from '../assets/images/home-hero.webp';
+import cardTracker from '../assets/images/card-tracker.png';
+import cardVictim from '../assets/images/victim-fund.webp';
+import cardSpeed from '../assets/images/speedmatch.webp';
+import cardTogether from '../assets/images/card-together.png';
+import aboutCommunity from '../assets/images/about-community.webp';
+import aboutMission from '../assets/images/about-mission.webp';
+import aboutVision from '../assets/images/about-vision.webp';
+import li from '../assets/images/member-li.png';
+import yi from '../assets/images/member-yi.png';
+import xinrui from '../assets/images/member-xinrui.webp';
+import jing from '../assets/images/member-jing.png';
+import changchang from '../assets/images/member-changchang.png';
+import jiahong from '../assets/images/member-jiahong.png';
+
+const projects = [
+  {
+    title: 'Anti-Asian Hate Crime Tracker',
+    text: 'A first-of-its-kind website gathers anti-Asian crime incidents reported by credible news sources.',
+    href: '/our-work_tracker', img: cardTracker, color: 'orange',
+    alt: 'Map of the United States showing anti-Asian hate crime incidents by state',
+  },
+  {
+    title: 'Victim Support Fund',
+    text: 'We ensure that victims receive support and resources to address their needs and challenges.',
+    href: '/our-work_victim_fund', img: cardVictim, color: 'periwinkle',
+    alt: 'Protesters holding “Stop Asian Hate” signs at a rally',
+  },
+  {
+    title: 'Speed Match NYC',
+    text: 'A website that helps New York voters quickly discover which candidates align with their values in the 2025 New York City Mayoral Election.',
+    href: '/our-work-speed-match-nyc', img: cardSpeed, color: 'brown',
+    alt: 'Speed Match NYC logo over “Vote” buttons',
+  },
+  {
+    title: 'Project Together',
+    text: 'A mobile app that connects people who want to support the AAPI community.',
+    href: '/our-work_project_together', img: cardTogether, color: 'orange',
+    alt: 'Billboard reading “Community is strength.”',
+  },
+];
+
+const stats = [
+  { value: impact.fundsDistributed, label: 'Used to support individuals and communities affected by discrimination and social challenges.', wide: true },
+  { value: impact.volunteers, label: 'Volunteers Engaged' },
+  { value: impact.victimsSupported, label: 'Anti-Asian Hate Victims Supported' },
+  { value: impact.incidentsDocumented, label: 'Incidents Documented' },
+];
+
+const members = [
+  { name: 'Li', role: 'Founder, Software Engineer', img: li, color: 'orange',
+    quote: 'Big ideas can feel overwhelming, but when we break them down and take even the smallest steps forward, they become less daunting and more achievable. Each small action brings us closer to making a impact.' },
+  { name: 'Yi', role: 'UX Designer', img: yi, color: 'brown',
+    quote: 'Don’t let perfectionism become your excuse, just do it. Even if it’s not perfect, it can still serve as a stepping stone to inspire others’ ideas in the future.' },
+  { name: 'Xinrui', role: 'Software Engineer', img: xinrui, color: 'periwinkle',
+    quote: 'Change begins with what’s within reach. Every act and every story matters, no matter where we come from or what background we have. I believe in using what we have and what we understand to help build something real, meaningful, and shared.' },
+  { name: 'Jing', role: 'Technical Advisor', img: jing, color: 'periwinkle',
+    quote: 'Most importantly, knowing that my effort directly supports the mission and uplifts members of the Asian community is the highest form of self-fulfillment I could ask for. It’s an honor to contribute to an organization that makes such a tangible difference.' },
+  { name: 'Changchang', role: 'Software Engineer', img: changchang, color: 'orange',
+    quote: 'Change doesn’t happen overnight. It grows through small, persistent acts. I’m grateful to walk alongside those who choose to make change.' },
+  { name: 'Jiahong', role: 'Software Engineer', img: jiahong, color: 'brown',
+    quote: 'Contributing to the community has always been at the heart of what I do. Whether through technology, collaboration, or simply showing up, I believe we all have something valuable to offer. Every effort, big or small, is a chance to make a meaningful difference in people’s lives.' },
+];
+
+const actions = [
+  { group: 'Raise Awareness', head: 'orange', body: 'periwinkle', items: [
+    ['Start the conversation', 'Talk with friends and coworkers about rising anti-Asian hate and safety concerns.'],
+    ['Bring it to your workplace', 'Introduce the topic in meetings and encourage leadership to take action.'],
+    ['Share reliable resources', 'Distribute anti-hate information or updates on initiatives addressing racism.'],
+    ['Tell your story (if comfortable)', 'Personal experiences can build understanding and empathy.'],
+  ]},
+  { group: 'Support Victims', head: 'brown', body: 'orange', items: [
+    ['Donate or fundraise', 'Support organizations offering financial, legal, or emergency aid.'],
+    ['Volunteer', 'Offer time or skills: translation, admin support, outreach, or other practical help.'],
+    ['Show up peacefully', 'Attend rallies or vigils to advocate for victims.'],
+    ['Listen and respect boundaries', 'Offer emotional support without pushing for details.'],
+  ]},
+  { group: 'Use Your Skills', head: 'orange', body: 'brown', items: [
+    ['Create or share meaningful work', 'Use art, writing, or media to speak out against hate.'],
+    ['Contribute expertise', 'Help fact-check, proofread, analyze data, or build tech tools that support anti-hate efforts.'],
+    ['Collaborate', 'Join community projects or propose solutions that drive collective action.'],
+  ]},
+  { group: 'Foster Cross-Racial Understanding', head: 'brown', body: 'periwinkle', items: [
+    ['Engage openly', 'Have honest, respectful conversations about lived experiences.'],
+    ['Build connections', 'Host or join inclusive gatherings that bring people together.'],
+    ['Share stories and culture', 'Recommend media that highlights Asian perspectives and celebrate cultural experiences with others.'],
+  ]},
+];
+
+const marquee = ['orange', 'yellow', 'periwinkle', 'yellow'];
+---
+<Base>
+  <!-- Hero -->
+  <section class="hero">
+    <Image src={heroBg} alt="" class="hero-bg" widths={[1280, 2048]} sizes="100vw" loading="eager" />
+    <div class="container hero-inner">
+      <h1 class="display hero-title">
+        <span class="word">Act<span class="dot dot-orange"></span>,</span>{' '}
+        <span class="word">Share<span class="dot dot-brown"></span>,</span>{' '}<br />
+        <span class="word">Inspire<span class="dot dot-periwinkle"></span>.</span>
+      </h1>
+      <p class="hero-sub">Together we can make a real difference.</p>
+    </div>
+  </section>
+
+  <!-- Our Projects -->
+  <section id="our-projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Our Projects</h2>
+      <div class="project-grid">
+        {projects.map((p) => (
+          <a class={`project-card bg-${p.color}`} href={p.href}>
+            <Image src={p.img} alt={p.alt} widths={[560, 1100]} sizes="(max-width: 720px) 100vw, 560px" class="project-img" />
+            <div class="project-body">
+              <h3 class="display">{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about-1-thing" class="section">
+    <div class="container about">
+      <h2 class="section-title">About 1 Thing</h2>
+      <article class="about-row bg-brown">
+        <Image src={aboutCommunity} alt="1 Thing volunteers together outdoors" widths={[400, 800]} sizes="400px" class="about-img" />
+        <div class="about-text">
+          <h3 class="display">A Community of Change-makers</h3>
+          <p>We’re a grassroots, non-profit organization of volunteers dedicated to fighting anti-Asian racism. We believe ending all forms of racism and hate begins with uniting people through compassion, awareness, and advocacy. Together we can make the world a more beautiful place — one thing at a time.</p>
+        </div>
+      </article>
+      <article class="about-row bg-periwinkle reverse">
+        <Image src={aboutMission} alt="Volunteers receiving a certificate at an event" widths={[400, 800]} sizes="400px" class="about-img" />
+        <div class="about-text">
+          <h3 class="display">Our Mission</h3>
+          <p>To mobilize individuals and communities to take small actions against racism and hate, and to inspire others to join the movement. Through a chain of action, sharing, and inspiration, we aim to create a positive feedback loop that aggregates small efforts into a large social movement that can make real differences in our society.</p>
+        </div>
+      </article>
+      <article class="about-row bg-orange">
+        <Image src={aboutVision} alt="Group photo of the 1 Thing team at a meetup" widths={[400, 800]} sizes="400px" class="about-img" />
+        <div class="about-text">
+          <h3 class="display">Our Vision</h3>
+          <p>Our vision is a world where everyone is treated with respect and dignity, regardless of their race, ethnicity, or background. We advocate the 1 Thing idea and use our members' expertise to create a platform that supports individuals and communities to easily implement the 1 Thing idea. We believe that by working together, we can create a more just and equitable society for all.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Impact -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Impacts</h2>
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class:list={['stat', { wide: s.wide }]}>
+            <dt class="display">{s.value}</dt>
+            <dd>{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Members -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Our Members</h2>
+      <div class="members">
+        {members.map((m) => (
+          <figure class={`member bg-${m.color}`}>
+            <Image src={m.img} alt={`Photo of ${m.name}`} widths={[363, 726]} sizes="(max-width: 720px) 100vw, 363px" class="member-img" />
+            <figcaption>
+              <blockquote>“{m.quote}”</blockquote>
+              <p class="member-name">{m.name}</p>
+              <p class="member-role">{m.role}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Take Actions -->
+  <section id="take-actions" class="section">
+    <div class="container">
+      <h2 class="section-title">Take Actions</h2>
+      <p class="lead">There are many small actions we can take to make progress towards racial equality.</p>
+      <div class="actions">
+        {actions.map((g) => (
+          <div class="action-group">
+            <h3 class={`action-head display bg-${g.head}`}>{g.group}</h3>
+            <ul class={`action-list bg-${g.body}`}>
+              {g.items.map(([t, d]) => (
+                <li><h4 class="display">{t}</h4><p>{d}</p></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Us -->
+  <section id="join-us" class="join">
+    <div class="marquee bg-black" aria-hidden="true">
+      <div class="marquee-track">
+        {[0, 1].map(() => (
+          <div class="marquee-group">
+            {Array.from({ length: 8 }, (_, i) => (
+              <>
+                <span class={`marquee-word c-${marquee[i % 4]}`}>Join Us</span>
+                <span class={`marquee-dot bg-${marquee[(i + 1) % 4] === 'yellow' ? 'brown' : marquee[(i + 1) % 4]}`}></span>
+              </>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+    <h2 class="visually-hidden">Join Us</h2>
+    <div class="skills bg-periwinkle">
+      <div class="container">
+        <h3 class="display">Contribute with Your Skills.</h3>
+        <p>1Thing.org isn’t just built on donations, it’s built on people. Our impact exists because individuals with different skills come together to support those in need. If you’re ready to contribute your time and talent, we need you.</p>
+      </div>
+    </div>
+    <div class="container roles-wrap">
+      <OpenRoles />
+      <a class="btn btn-orange wide-btn" href="/get-involved">Get Involved</a>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact-us" class="contact">
+    <div class="contact-head bg-black">
+      <div class="container"><h2 class="display">Contact Us</h2></div>
+    </div>
+    <div class="bg-orange contact-body">
+      <form class="container js-form contact-form" data-form-name="Contact" method="POST" action={site.formEndpoint || undefined}>
+        <input type="hidden" name="_subject" value="New message from 1thing.org" />
+        <div class="field">
+          <label for="contact-name">Name</label>
+          <input class="input" id="contact-name" name="name" type="text" required autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="contact-email">Email</label>
+          <input class="input" id="contact-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field full">
+          <label for="contact-message">Message</label>
+          <textarea class="input" id="contact-message" name="message" required></textarea>
+        </div>
+        <button class="btn btn-black full" type="submit">Submit</button>
+        <p class="form-status full" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { position: relative; isolation: isolate; min-height: 560px; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; z-index: -1; }
+  .hero-inner { padding-top: 120px; padding-bottom: 40px; }
+  .hero-title { font-weight: 300; font-size: clamp(64px, 11vw, 140px); line-height: 1.05; letter-spacing: -0.02em; }
+  .word { position: relative; display: inline-block; }
+  .dot { position: absolute; top: 0; right: 0.05em; width: 0.22em; height: 0.22em; border-radius: 50%; animation: bob 4s ease-in-out infinite; }
+  .dot-orange { background: var(--orange); top: -0.05em; }
+  .dot-brown { background: var(--brown); animation-delay: -1.3s; }
+  .dot-periwinkle { background: var(--periwinkle); top: 0.05em; animation-delay: -2.6s; }
+  @keyframes bob { 50% { transform: translateY(-0.08em); } }
+  .hero-sub { font-size: clamp(18px, 2vw, 24px); margin-top: 24px; }
+
+  /* Projects */
+  .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .project-card { display: flex; flex-direction: column; text-decoration: none; overflow: hidden; transition: transform 0.2s ease; }
+  .project-card:hover { transform: translateY(-4px); }
+  .project-img { width: 100%; aspect-ratio: 552 / 400; object-fit: cover; }
+  .project-body { padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+  .project-body h3 { font-size: clamp(24px, 2.5vw, 32px); }
+
+  /* About */
+  .about { display: flex; flex-direction: column; gap: 16px; }
+  .about .section-title { margin-bottom: 4px; }
+  .about-row { display: grid; grid-template-columns: 400px 1fr; align-items: center; }
+  .about-row.reverse .about-img { order: 2; }
+  .about-img { width: 100%; height: 400px; object-fit: cover; }
+  .about-text { padding: 40px; display: flex; flex-direction: column; gap: 16px; }
+  .about-text h3 { font-size: clamp(24px, 2.5vw, 32px); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 24px; margin: 0; text-align: center; }
+  .stat dt { font-size: clamp(48px, 6vw, 72px); line-height: 1.1; }
+  .stat dd { margin: 4px 0 0; font-size: 14px; }
+
+  /* Members */
+  .members { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .member { margin: 0; display: flex; flex-direction: column; }
+  .member-img { width: 100%; aspect-ratio: 363 / 330; object-fit: cover; }
+  .member figcaption { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .member blockquote { margin: 0 0 16px; font-size: 14px; flex: 1; }
+  .member-name { font-size: 14px; font-weight: 500; text-align: right; }
+  .member-role { font-size: 13px; text-align: right; }
+
+  /* Actions */
+  .lead { margin: -12px 0 20px; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .action-head { font-size: clamp(22px, 2.2vw, 28px); padding: 32px 24px; }
+  .action-list { list-style: none; margin: 0; padding: 8px 24px 24px; }
+  .action-list li { padding: 20px 0; border-bottom: 1px solid rgba(0, 0, 0, 0.25); }
+  .action-list li:last-child { border-bottom: 0; }
+  .action-list h4 { font-size: clamp(20px, 2vw, 26px); margin-bottom: 6px; }
+  .action-list p { font-size: 15px; }
+
+  /* Join Us marquee */
+  .join { padding-top: 32px; }
+  .marquee { overflow: hidden; padding: 12px 0; }
+  .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
+  .marquee-group { display: flex; align-items: center; gap: 24px; padding-right: 24px; }
+  .marquee-word { font-family: var(--font-marquee); font-size: clamp(40px, 5.3vw, 68px); white-space: nowrap; line-height: 1.2; }
+  .c-orange { color: var(--orange); } .c-yellow { color: var(--yellow); } .c-periwinkle { color: var(--periwinkle); }
+  .marquee-dot { width: 0.6em; height: 0.6em; border-radius: 50%; font-size: clamp(40px, 5.3vw, 68px); flex: none; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+  .skills { padding: 40px 0; }
+  .skills h3 { font-size: 24px; margin-bottom: 16px; }
+  .roles-wrap { padding-block: 40px 56px; }
+  .wide-btn { width: 100%; margin-top: 16px; }
+
+  /* Contact */
+  .contact-head { padding: 20px 0; }
+  .contact-head h2 { font-size: 24px; }
+  .contact-body { padding: 32px 0 48px; }
+  .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-form .full { grid-column: 1 / -1; }
+  .contact-form .btn { width: 100%; }
+
+  @media (max-width: 900px) {
+    .about-row { grid-template-columns: 1fr; }
+    .about-row.reverse .about-img { order: 0; }
+    .about-img { height: 300px; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stat.wide { grid-column: 1 / -1; }
+    .members { grid-template-columns: 1fr 1fr; }
+    .actions { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 720px) {
+    .hero { min-height: 480px; }
+    .project-grid, .members, .contact-form { grid-template-columns: 1fr; }
+    .about-text { padding: 28px 24px; }
+  }
+</style>

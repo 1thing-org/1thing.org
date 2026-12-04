@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Page not found | 1 Thing Against Racism">
+  <div class="container nf">
+    <h1 class="display">Page not found</h1>
+    <p>Sorry, we couldn’t find that page.</p>
+    <a class="btn btn-orange" href="/">Back to home</a>
+  </div>
+</Base>
+<style>
+  .nf { padding-block: 160px 96px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px; }
+  h1 { font-size: clamp(48px, 8vw, 96px); font-weight: 300; }
+</style>

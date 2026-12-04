@@ -1,0 +1,59 @@
+---
+import { site, socials } from '../data/site';
+import Icon from './Icon.astro';
+---
+<footer class="site-footer">
+  <div class="top">
+    <div class="brand bg-yellow">
+      <p class="display">1 Thing<br />.Org</p>
+    </div>
+    <div class="newsletter bg-periwinkle">
+      <h2 class="display">Join the movement.</h2>
+      <p>Get in loop for updates, inspiration, and opportunities to make a difference with us.</p>
+      <form class="js-form subscribe" data-form-name="Newsletter" method="POST" action={site.formEndpoint || undefined}>
+        <input type="hidden" name="_subject" value="New newsletter subscriber" />
+        <label class="visually-hidden" for="subscribe-email">Your email</label>
+        <input class="input" id="subscribe-email" type="email" name="email" placeholder="Your email" required autocomplete="email" />
+        <button class="btn btn-black" type="submit">Subscribe</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div class="bottom bg-orange">
+    <p>1 Thing.org © {site.copyrightYear} All rights reserved.</p>
+    <ul class="socials">
+      {socials.map((s) => (
+        <li>
+          <a href={s.href} aria-label={s.label} target={s.icon === 'mail' ? undefined : '_blank'} rel="noopener">
+            <Icon name={s.icon} size={22} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .top { display: grid; grid-template-columns: 1fr 2fr; }
+  .brand { padding: 40px var(--page-pad); }
+  .brand p { font-size: clamp(56px, 7vw, 96px); line-height: 1.05; white-space: nowrap; }
+  .newsletter { padding: 40px var(--page-pad) 40px 32px; display: flex; flex-direction: column; gap: 10px; }
+  .newsletter h2 { font-size: 28px; }
+  .subscribe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; max-width: 560px; }
+  .subscribe .input { flex: 1; min-width: 200px; }
+  .subscribe .btn { font-size: 15px; padding: 10px 22px; }
+  .subscribe .form-status { flex-basis: 100%; }
+  .bottom {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    padding: 20px var(--page-pad);
+  }
+  .bottom p { font-family: var(--font-display); font-size: 20px; }
+  .socials { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; }
+  .socials a { display: block; color: var(--black); }
+  .socials a:hover { opacity: 0.7; }
+  @media (max-width: 720px) {
+    .top { grid-template-columns: 1fr; }
+    .newsletter { padding: 32px var(--page-pad); }
+    .bottom p { font-size: 16px; }
+  }
+</style>

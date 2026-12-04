@@ -1,0 +1,86 @@
+---
+import { nav, site } from '../data/site';
+---
+<header class="site-header">
+  <div class="bar">
+    <a href="/" class="logo" aria-label="1 Thing.org home">
+      <img src="/images/logo.png" alt="" width="44" height="44" />
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+      <a class="btn btn-orange donate" href={site.donateUrl} target="_blank" rel="noopener">Donate</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
+    nav?.classList.toggle('open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    }),
+  );
+</script>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 16px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding-inline: var(--page-pad);
+    pointer-events: none;
+  }
+  .bar {
+    pointer-events: auto;
+    max-width: var(--max);
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: var(--black);
+    color: var(--white);
+    border-radius: var(--radius-pill);
+    padding: 8px 10px 8px 16px;
+  }
+  .logo img { width: 44px; height: 44px; }
+  .nav { display: flex; align-items: center; gap: 24px; flex: 1; justify-content: space-between; margin-left: 32px; }
+  .nav ul { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; flex: 1; justify-content: space-around; }
+  .nav ul a { text-decoration: none; font-size: 14px; padding: 8px 10px; border-radius: var(--radius-pill); }
+  .nav ul a:hover { background: rgba(255, 255, 255, 0.15); }
+  .donate { padding: 8px 20px; font-size: 14px; }
+  .menu-toggle { display: none; }
+
+  @media (max-width: 900px) {
+    .menu-toggle {
+      display: flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 44px; height: 44px; padding: 10px;
+      background: transparent; border: 0; cursor: pointer;
+    }
+    .menu-toggle span { display: block; height: 2px; background: var(--white); border-radius: 2px; }
+    .bar { flex-wrap: wrap; border-radius: 28px; }
+    .nav {
+      display: none; flex-basis: 100%; flex-direction: column; align-items: stretch;
+      margin: 8px 0 8px; gap: 12px;
+    }
+    .nav.open { display: flex; }
+    .nav ul { flex-direction: column; gap: 2px; }
+    .nav ul a { display: block; font-size: 18px; padding: 10px 12px; }
+    .donate { font-size: 18px; padding: 12px; }
+  }
+</style>

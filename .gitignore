@@ -40,3 +40,6 @@ yarn.lock
 docker.md
 
 /.vscode
+# Astro
+/dist
+/.astro

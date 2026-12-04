@@ -1,0 +1,4 @@
+# Only used if you deploy on Netlify instead of Cloudflare Pages.
+[build]
+  command = "npm run build"
+  publish = "dist"
