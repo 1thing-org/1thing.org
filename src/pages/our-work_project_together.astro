@@ -4,7 +4,7 @@ import ProjectHero from '../components/ProjectHero.astro';
 import Band from '../components/Band.astro';
 import AppLinks from '../components/AppLinks.astro';
 import { apps } from '../data/site';
-import hero from '../assets/images/together-hero.jpg';
+import TogetherVisual from '../components/TogetherVisual.astro';
 
 const features = [
   { title: ['Community'], color: 'periwinkle', text: 'Find a community of people who share their passion for supporting the AAPI community.' },
@@ -17,12 +17,12 @@ const features = [
 ---
 <Base title="Project Together | 1 Thing Against Racism">
   <ProjectHero
-    image={hero}
-    alt="Billboard reading “Community is strength.”"
     title="Project Together"
     titleColor="yellow"
     action={{ label: 'Get the App', href: '#get-the-app', color: 'brown' }}
-  />
+  >
+    <TogetherVisual variant="hero" />
+  </ProjectHero>
   <Band color="orange">
     <p>A mobile app that connects people who want to support the AAPI community.</p>
   </Band>

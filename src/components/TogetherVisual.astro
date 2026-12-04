@@ -1,0 +1,136 @@
+---
+// The Together app's look (from together-app-prod.web.app): a night-to-dawn
+// background, the app icon and hand-lettered wordmark, "What's your 1 thing?",
+// and the map of linked lights. `hero` adds the phone with the app's feed.
+import { Image } from 'astro:assets';
+import icon from '../assets/images/together/icon.png';
+import wordmark from '../assets/images/together/wordmark.svg';
+import map from '../assets/images/together/map.webp';
+import appScreen from '../assets/images/together/app-screen.jpg';
+
+interface Props {
+  variant?: 'card' | 'hero';
+}
+const { variant = 'card' } = Astro.props;
+const hero = variant === 'hero';
+---
+<div class:list={['together', variant]} role="img" aria-label="Together app by 1 Thing: What’s your 1 thing? A map of the United States with linked lights, and the app’s feed on a phone.">
+  <Image src={map} alt="" class="map" widths={[800, 1600, 2400]} sizes={hero ? '100vw' : '(max-width: 720px) 100vw, 560px'} loading={hero ? 'eager' : 'lazy'} />
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="copy">
+    <div class="brand">
+      <Image src={icon} alt="" class="icon" width={hero ? 64 : 48} height={hero ? 64 : 48} densities={[1, 2]} />
+      <img src={wordmark.src} alt="" class="wordmark" width="370" height="130" />
+      <span class="by">by 1 Thing</span>
+    </div>
+    <p class="headline">What’s your <span class="one">1</span> thing?</p>
+  </div>
+
+  {hero && (
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <Image src={appScreen} alt="" widths={[300, 600]} sizes="300px" loading="eager" />
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .together {
+    --night: #0a0a0d;
+    --ink: #f4f1ea;
+    --serif: 'Source Serif 4', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--ink);
+    background: linear-gradient(180deg, #0a0a0d 0%, #0b0a0c 38%, #100c0b 62%, #1a110d 84%, #3a2412 100%);
+  }
+
+  /* Map of linked lights, sitting low like a horizon */
+  /* The map image's top ~30% is transparent sky, so translateY(-30%) pins the
+     top of the map itself to `top`, whatever the width. */
+  .map {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 62%;
+    width: 135%;
+    max-width: none;
+    height: auto;
+    transform: translate(-42%, -30%);
+    opacity: 0.95;
+  }
+  .glow {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 55%;
+    z-index: -2;
+    background: linear-gradient(to top, rgb(255 140 60 / 0.3), rgb(255 120 70 / 0.09) 52%, rgb(255 120 70 / 0));
+  }
+
+  .copy { position: relative; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .icon { border-radius: 22%; box-shadow: 0 0 24px rgb(255 190 110 / 0.35); }
+  .wordmark { height: 1.9em; width: auto; }
+  .by { font: 500 0.9em var(--font-display); color: var(--ink); white-space: nowrap; }
+  .headline {
+    font-family: var(--serif);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-top: 0.45em;
+  }
+  .one { color: var(--yellow); }
+
+  /* Home page project card */
+  .card { aspect-ratio: 552 / 400; padding: 28px 28px 0; font-size: 18px; }
+  .card .headline { font-size: clamp(30px, 4vw, 48px); }
+
+  /* Together page header */
+  .hero {
+    height: clamp(420px, 47vw, 600px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 90px max(var(--page-pad), calc((100vw - var(--max)) / 2)) 0;
+    font-size: 20px;
+  }
+  .hero .headline { font-size: clamp(44px, 6.5vw, 88px); }
+  .hero .map { width: max(100%, 1100px); top: 66%; transform: translate(-50%, -30%); }
+  .phone {
+    position: relative;
+    flex: none;
+    align-self: flex-end;
+    height: min(100%, 540px);
+    aspect-ratio: 404 / 850;
+    margin-bottom: -16%;
+    border-radius: 16.34% / 7.76%;
+    background: #17171c;
+    box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.18), 0 30px 90px rgb(0 0 0 / 0.55);
+  }
+  .phone::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -12% -70% 0;
+    background: radial-gradient(closest-side, rgb(255 190 110 / 0.2), rgb(255 190 110 / 0) 72%);
+  }
+  .screen {
+    position: absolute;
+    inset: 1.41% 2.97%;
+    overflow: hidden;
+    border-radius: 14.21% / 6.54%;
+    background: #0e0e12;
+  }
+  .screen :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  @media (max-width: 720px) {
+    .card { padding: 20px 20px 0; font-size: 15px; }
+    .hero { padding-top: 100px; align-items: flex-start; font-size: 16px; }
+    .hero .map { width: 200%; top: 64%; }
+    .phone { display: none; }
+  }
+</style>
